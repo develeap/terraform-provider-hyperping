@@ -33,7 +33,7 @@ interactions:
         trailer: {}
         content_length: 332
         uncompressed: false
-        body: '{"message":"Healthcheck created","healthcheck":{"uuid":"tok_lv6jgClBfBqlNKjZyWZFbthr","name":"vcr-test-healthcheck","pingUrl":"https://hc.hyperping.io/tok_lv6jgClBfBqlNKjZyWZFbthr","period":60,"periodValue":60,"periodType":"seconds","gracePeriod":300,"gracePeriodValue":300,"gracePeriodType":"seconds","cron":null,"timezone":"UTC"}}'
+        body: '{"message":"Healthcheck created","healthcheck":{"uuid":"tok_nHGU7CZnlcBvsMZxROlCtoch","name":"vcr-test-healthcheck","pingUrl":"https://hc.hyperping.io/tok_nHGU7CZnlcBvsMZxROlCtoch","period":60,"periodValue":60,"periodType":"seconds","gracePeriod":300,"gracePeriodValue":300,"gracePeriodType":"seconds","cron":null,"timezone":"UTC"}}'
         headers:
             Access-Control-Allow-Credentials:
                 - "true"
@@ -50,30 +50,30 @@ interactions:
             Cf-Cache-Status:
                 - DYNAMIC
             Cf-Ray:
-                - 9cb9024b0deef169-TLV
+                - 9cbb098e6aedc231-TLV
             Content-Length:
                 - "332"
             Content-Type:
                 - application/json; charset=utf-8
             Date:
-                - Tue, 10 Feb 2026 04:54:31 GMT
+                - Tue, 10 Feb 2026 10:49:00 GMT
             Etag:
-                - W/"14c-XXvVyUPl1KgqlXzcDPG3zET2xJA"
+                - W/"14c-qEfw3ikeBtw4ftVbG90HbTuDWS0"
             Nel:
                 - '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}'
             Ratelimit:
-                - '"800-in-1hr"; r=799; t=3600'
+                - '"800-in-1hr"; r=757; t=3575'
             Ratelimit-Policy:
                 - '"800-in-1hr"; q=800; w=3600; pk=:MGMzN2I2ZTVmZGY2:'
             Report-To:
-                - '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=U5aldAOTXat%2FodGtpa0WuY1oI%2FyWmCe2iyq6gmaf61JEbO%2BysktGBoytWc%2FwdlSaLTEHg6kyaCctqIVRuu3k14XBE41dQlZA%2Fxex%2Bj%2BeVCo%3D"}]}'
+                - '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=CWOSd%2B7my1bhK6u6uNwuaP85PvxxZnnJOqWJraGjocipVMKThaPDu14nkzHNM5mlPHyvDOhAnx1Wvcqc8j8jgGidxvSLfyNYvJVavHpobAM%3D"}]}'
             Server:
                 - cloudflare
             Vary:
                 - Accept-Encoding
         status: 201 Created
         code: 201
-        duration: 379.579432ms
+        duration: 158.72912ms
     - id: 1
       request:
         proto: HTTP/1.1
@@ -96,7 +96,7 @@ interactions:
                 - application/json
             User-Agent:
                 - terraform-provider-hyperping/dev (go1.24.13; linux/amd64)
-        url: https://api.hyperping.io/v2/healthchecks/tok_lv6jgClBfBqlNKjZyWZFbthr
+        url: https://api.hyperping.io/v2/healthchecks/tok_nHGU7CZnlcBvsMZxROlCtoch
         method: GET
       response:
         proto: HTTP/2.0
@@ -106,7 +106,7 @@ interactions:
         trailer: {}
         content_length: -1
         uncompressed: true
-        body: '{"healthcheck":{"uuid":"tok_lv6jgClBfBqlNKjZyWZFbthr","name":"vcr-test-healthcheck","cron":null,"tz":"UTC","slug":null,"period":60,"periodValue":60,"periodType":"seconds","gracePeriod":300,"gracePeriodValue":300,"gracePeriodType":"seconds","createdAt":"2026-02-10T04:54:30.000Z","lastPing":null,"lastDowntime":null,"dueDate":null,"isDown":false,"pingUrl":"https://hc.hyperping.io/tok_lv6jgClBfBqlNKjZyWZFbthr","logs":[],"escalationPolicy":null}}'
+        body: '{"healthcheck":{"uuid":"tok_nHGU7CZnlcBvsMZxROlCtoch","name":"vcr-test-healthcheck","cron":null,"tz":"UTC","slug":null,"period":60,"periodValue":60,"periodType":"seconds","gracePeriod":300,"gracePeriodValue":300,"gracePeriodType":"seconds","createdAt":"2026-02-10T10:48:59.000Z","lastPing":null,"lastDowntime":null,"dueDate":null,"isDown":false,"pingUrl":"https://hc.hyperping.io/tok_nHGU7CZnlcBvsMZxROlCtoch","logs":[],"escalationPolicy":null}}'
         headers:
             Access-Control-Allow-Credentials:
                 - "true"
@@ -123,28 +123,28 @@ interactions:
             Cf-Cache-Status:
                 - DYNAMIC
             Cf-Ray:
-                - 9cb9024bfe4ef169-TLV
+                - 9cbb098f5c37c231-TLV
             Content-Type:
                 - application/json; charset=utf-8
             Date:
-                - Tue, 10 Feb 2026 04:54:31 GMT
+                - Tue, 10 Feb 2026 10:49:00 GMT
             Etag:
-                - W/"1bd-5q1Ymuc5Q02EH1IfqeZ4BnbWDTo"
+                - W/"1bd-/noVHJshSzFixCTN2x1x2FJvUFo"
             Nel:
                 - '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}'
             Ratelimit:
-                - '"800-in-1hr"; r=798; t=3600'
+                - '"800-in-1hr"; r=756; t=3575'
             Ratelimit-Policy:
                 - '"800-in-1hr"; q=800; w=3600; pk=:MGMzN2I2ZTVmZGY2:'
             Report-To:
-                - '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=0sZ9cqIym8b8ptgCgRlyy07As1cR4lzcknDsgnYT08dz8wGCliPtOptEfL%2Fl2OGxKUwv0b34ey9VAFSauZGwO0cbgCn0I9d7%2FBKQovqiIlA%3D"}]}'
+                - '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=VYI%2BPEuypUJrcZoq9EHGGgQITFoi5KfxFk2EnGdCY4M%2BshQml4JwJ3gJuldz3YRh4lW%2BfC0O1%2FAyQC80VRhsJb9zF%2BE7Vrt%2B6rkB6sniOV8%3D"}]}'
             Server:
                 - cloudflare
             Vary:
                 - Accept-Encoding
         status: 200 OK
         code: 200
-        duration: 114.727912ms
+        duration: 118.253261ms
     - id: 2
       request:
         proto: HTTP/1.1
@@ -167,7 +167,7 @@ interactions:
                 - application/json
             User-Agent:
                 - terraform-provider-hyperping/dev (go1.24.13; linux/amd64)
-        url: https://api.hyperping.io/v2/healthchecks/tok_lv6jgClBfBqlNKjZyWZFbthr
+        url: https://api.hyperping.io/v2/healthchecks/tok_nHGU7CZnlcBvsMZxROlCtoch
         method: DELETE
       response:
         proto: HTTP/2.0
@@ -194,25 +194,25 @@ interactions:
             Cf-Cache-Status:
                 - DYNAMIC
             Cf-Ray:
-                - 9cb9024cbe90f169-TLV
+                - 9cbb09901d2fc231-TLV
             Content-Type:
                 - application/json; charset=utf-8
             Date:
-                - Tue, 10 Feb 2026 04:54:31 GMT
+                - Tue, 10 Feb 2026 10:49:00 GMT
             Etag:
                 - W/"21-Df3nAZRmtRbyOYsibEtdhZF++eU"
             Nel:
                 - '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}'
             Ratelimit:
-                - '"800-in-1hr"; r=797; t=3600'
+                - '"800-in-1hr"; r=755; t=3575'
             Ratelimit-Policy:
                 - '"800-in-1hr"; q=800; w=3600; pk=:MGMzN2I2ZTVmZGY2:'
             Report-To:
-                - '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=IYPJMP5nN4cJm5a13cwwrpCxqFSPtxc0rXPqB3rSoAg3yzHsDpuCoZK%2BwROP%2F9VF%2BnS2J4%2BCyjUuQWkBKjQp5ha4Io9Hl93%2Ffmj8o94a2bg%3D"}]}'
+                - '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=IfvB0W9DFdzfmOxLanfH%2FS0D9IRWsSmqn4QDwCKieDT6wu8dipQK%2B4okT1%2FvJZPIEfG5sA0IKbjiWpP1T44h%2FJ2HFGFg0n2jwJYQ%2FP16XKI%3D"}]}'
             Server:
                 - cloudflare
             Vary:
                 - Accept-Encoding
         status: 200 OK
         code: 200
-        duration: 113.652786ms
+        duration: 119.9543ms
