@@ -1,5 +1,22 @@
 # Terraform Provider for Hyperping
 
+> **This provider is deprecated and archived.** It is now maintained by Hyperping as
+> **[`hyperping/hyperping`](https://registry.terraform.io/providers/hyperping/hyperping)**
+> ([source](https://github.com/hyperping/terraform-provider-hyperping)). The `develeap/hyperping` provider receives no further updates.
+>
+> To migrate, first move to `hyperping/hyperping` **2.x**, then upgrade to 3.x using the official upgrade guide:
+>
+> 1. Change the provider source in every module: `source = "hyperping/hyperping"` (was `"develeap/hyperping"`).
+> 2. Move your state to the new address:
+>    ```bash
+>    terraform state replace-provider \
+>      registry.terraform.io/develeap/hyperping \
+>      registry.terraform.io/hyperping/hyperping
+>    ```
+> 3. Run `terraform init -upgrade` and check `terraform plan` before applying.
+>
+> Full instructions: [Migrating from develeap/hyperping](https://github.com/hyperping/terraform-provider-hyperping#migrating-from-develeaphyperping).
+
 [![Tests](https://github.com/develeap/terraform-provider-hyperping/actions/workflows/test.yml/badge.svg)](https://github.com/develeap/terraform-provider-hyperping/actions/workflows/test.yml)
 [![GitHub Release](https://img.shields.io/github/v/release/develeap/terraform-provider-hyperping)](https://github.com/develeap/terraform-provider-hyperping/releases)
 [![Terraform Registry](https://img.shields.io/badge/terraform-registry-623CE4?logo=terraform)](https://registry.terraform.io/providers/develeap/hyperping)
