@@ -7,6 +7,8 @@ description: |-
 
 # hyperping Provider
 
+~> **Deprecated.** `develeap/hyperping` is archived and receives no further updates or security fixes. It is maintained by Hyperping as [`hyperping/hyperping`](https://registry.terraform.io/providers/hyperping/hyperping). To migrate, switch the provider source to `hyperping/hyperping` pinned to `~> 2.1`, run `terraform state replace-provider registry.terraform.io/develeap/hyperping registry.terraform.io/hyperping/hyperping` once per workspace, then `terraform init -upgrade` and confirm `terraform plan` reports no changes. Coming from 1.x, upgrade to `develeap/hyperping` 2.0.x first. Details: [Migrating from develeap/hyperping](https://registry.terraform.io/providers/hyperping/hyperping/latest/docs/guides/migrating-from-develeap).
+
 The Hyperping provider allows you to manage Hyperping monitors, incidents, and maintenance windows.
 
 ## Example Usage
@@ -15,7 +17,8 @@ The Hyperping provider allows you to manage Hyperping monitors, incidents, and m
 terraform {
   required_providers {
     hyperping = {
-      source = "develeap/hyperping"
+      source  = "hyperping/hyperping"
+      version = "~> 2.1"
     }
   }
 }

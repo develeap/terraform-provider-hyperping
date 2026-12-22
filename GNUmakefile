@@ -50,8 +50,9 @@ testacc-test: ## Run acceptance tests with TEST API key (safer)
 	fi
 
 .PHONY: docs
+# Overwrites docs/index.md: restore its hand-written deprecation notice afterwards (lefthook does this).
 docs: ## Generate documentation
-	cd tools && go run github.com/hashicorp/terraform-plugin-docs/cmd/tfplugindocs generate --provider-dir .. --provider-name hyperping
+	go run github.com/hashicorp/terraform-plugin-docs/cmd/tfplugindocs@v0.24.0 generate --provider-dir . --provider-name hyperping
 
 .PHONY: coverage
 coverage: ## Check test coverage (52%+ threshold)

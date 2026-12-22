@@ -2,7 +2,7 @@
 resource "hyperping_healthcheck" "daily_backup" {
   name             = "Daily Backup Job"
   cron             = "0 2 * * *" # 2 AM every day
-  tz               = "America/New_York"
+  timezone         = "America/New_York"
   grace_period_value = 30
   grace_period_type  = "minutes"
 }

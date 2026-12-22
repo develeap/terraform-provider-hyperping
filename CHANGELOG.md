@@ -6,7 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 **Note:** Versions 1.0.1 and 1.0.2 exist as git tags but were never published to Terraform Registry.
-Published releases start from v1.0.3.
+Published releases start from v1.0.3. The two draft `v1.0.2` GitHub releases are not published versions.
+
+**Note (2026-12-20):** All git tags and GitHub releases were re-created with identical source trees, after the history was rewritten to remove commit trailers. Tag commit SHAs changed; release artifacts, checksums and signatures did not.
+
+**Deprecated:** this provider is archived. Use [`hyperping/hyperping`](https://registry.terraform.io/providers/hyperping/hyperping); see [Migrating to hyperping/hyperping](README.md#migrating-to-hyperpinghyperping).
 
 ## [Unreleased]
 
@@ -1055,13 +1059,13 @@ terraform plan
 - Align module schemas with actual provider implementation
 - GPG signing configuration for releases
 
-## [1.0.2] - 2026-01-25
+## [1.0.2] - 2026-02-02
 
 ### Fixed
 
 - Release pipeline configuration
 
-## [1.0.1] - 2026-01-24
+## [1.0.1] - 2026-02-02
 
 ### Added
 

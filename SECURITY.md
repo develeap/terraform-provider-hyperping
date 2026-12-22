@@ -1,14 +1,16 @@
 # Security Policy
 
-## Supported Versions
+## Status: deprecated and archived
 
-We release patches for security vulnerabilities for the following versions:
+This provider is deprecated and archived. **No version is supported** and no security patches will be released. It is maintained by Hyperping as [`hyperping/hyperping`](https://github.com/hyperping/terraform-provider-hyperping); see its security policy and [migration instructions](README.md#migrating-to-hyperpinghyperping).
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 1.x.x   | :white_check_mark: |
+| Version | Supported |
+| ------- | --------- |
+| all     | No        |
 
 ## Reporting a Vulnerability
+
+Report vulnerabilities in the maintained provider through the process in the [official repository](https://github.com/hyperping/terraform-provider-hyperping/security). The text below is kept for historical reference only; reports sent to this repository are not actively triaged.
 
 **Please do not report security vulnerabilities through public GitHub issues.**
 
