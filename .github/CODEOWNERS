@@ -2,7 +2,6 @@
 * @KhaledSalhab-Develeap
 
 # Critical files require explicit review
-/internal/client/**         @KhaledSalhab-Develeap
 /internal/provider/**       @KhaledSalhab-Develeap
 /.github/workflows/**       @KhaledSalhab-Develeap
 /go.mod                     @KhaledSalhab-Develeap

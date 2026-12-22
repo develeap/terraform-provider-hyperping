@@ -2,20 +2,8 @@
 
 > **This provider is deprecated and archived.** It is now maintained by Hyperping as
 > **[`hyperping/hyperping`](https://registry.terraform.io/providers/hyperping/hyperping)**
-> ([source](https://github.com/hyperping/terraform-provider-hyperping)). The `develeap/hyperping` provider receives no further updates.
->
-> To migrate, first move to `hyperping/hyperping` **2.x**, then upgrade to 3.x using the official upgrade guide:
->
-> 1. Change the provider source in every module: `source = "hyperping/hyperping"` (was `"develeap/hyperping"`).
-> 2. Move your state to the new address:
->    ```bash
->    terraform state replace-provider \
->      registry.terraform.io/develeap/hyperping \
->      registry.terraform.io/hyperping/hyperping
->    ```
-> 3. Run `terraform init -upgrade` and check `terraform plan` before applying.
->
-> Full instructions: [Migrating from develeap/hyperping](https://github.com/hyperping/terraform-provider-hyperping#migrating-from-develeaphyperping).
+> ([source](https://github.com/hyperping/terraform-provider-hyperping)). The `develeap/hyperping` provider receives no further updates, fixes or security patches.
+> See [Migrating to hyperping/hyperping](#migrating-to-hyperpinghyperping) below.
 
 [![Tests](https://github.com/develeap/terraform-provider-hyperping/actions/workflows/test.yml/badge.svg)](https://github.com/develeap/terraform-provider-hyperping/actions/workflows/test.yml)
 [![GitHub Release](https://img.shields.io/github/v/release/develeap/terraform-provider-hyperping)](https://github.com/develeap/terraform-provider-hyperping/releases)
@@ -24,6 +12,54 @@
 [![Go Report Card](https://goreportcard.com/badge/github.com/develeap/terraform-provider-hyperping)](https://goreportcard.com/report/github.com/develeap/terraform-provider-hyperping)
 
 Community Terraform provider for [Hyperping](https://hyperping.io/) - manage uptime monitoring, incidents, status pages, and maintenance windows as infrastructure-as-code.
+
+## Migrating to hyperping/hyperping
+
+The official guides are the source of truth: [Migrating from develeap/hyperping](https://registry.terraform.io/providers/hyperping/hyperping/latest/docs/guides/migrating-from-develeap) and [Upgrade from 2.x to 3.x](https://github.com/hyperping/terraform-provider-hyperping/blob/main/docs/guides/project-management-upgrade.md). Below is the short version. Do the steps in order and do not skip the version pin: an unpinned `hyperping/hyperping` resolves to 3.x, which has breaking changes.
+
+**Prerequisites**
+
+- Terraform **>= 1.11** (write-only attributes, as for `develeap/hyperping` 2.0.0).
+- Coming from `develeap/hyperping` **1.x**: first upgrade to `develeap/hyperping` **2.0.x**, apply its [breaking changes](https://github.com/hyperping/terraform-provider-hyperping/blob/main/CHANGELOG.md#200---2026-07-21) and get a clean `terraform plan`. Only then switch the address.
+
+**1. Switch the address, pinned to 2.x.** In every module that declares the provider:
+
+```hcl
+terraform {
+  required_version = ">= 1.11"
+
+  required_providers {
+    hyperping = {
+      source  = "hyperping/hyperping" # was "develeap/hyperping"
+      version = "~> 2.1"              # keep 2.x for now; "~> 3.0" comes last
+    }
+  }
+}
+```
+
+**2. Move the state.** Run once per state **and once per workspace** (with Terragrunt: `terragrunt state replace-provider ...` in each unit):
+
+```bash
+terraform state replace-provider \
+  registry.terraform.io/develeap/hyperping \
+  registry.terraform.io/hyperping/hyperping
+```
+
+**3. Reinstall and verify.**
+
+```bash
+terraform init -upgrade
+terraform plan   # expected: No changes. Your infrastructure matches the configuration.
+```
+
+Commit the regenerated `.terraform.lock.hcl`: it now pins `registry.terraform.io/hyperping/hyperping`.
+
+**4. Only then move to 3.x** (optional, separate change). Prepare on `hyperping/hyperping` **2.2.0**, then follow the [2.x to 3.x guide](https://github.com/hyperping/terraform-provider-hyperping/blob/main/docs/guides/project-management-upgrade.md). Two breaking changes to check first:
+
+- **Healthcheck IDs are now secrets.** A healthcheck's `id` is its ping token. Loops such as `for_each = toset(data.hyperping_healthchecks.all.ids)` must be re-keyed on `public_id` (with `terraform state mv` for existing instances), and outputs that expose `id` or `ping_url` need `sensitive = true`. Changing the keys alone can destroy and recreate instances.
+- **Manual outages are read-only.** Remove `monitor_uuid`, `start_date`, `end_date` and `status_code` from `hyperping_outage` blocks.
+
+Then set `version = "~> 3.0"`, run `terraform init -upgrade`, and stop if the plan shows an unexpected deletion or replacement.
 
 ## Features
 
@@ -50,12 +86,16 @@ Community Terraform provider for [Hyperping](https://hyperping.io/) - manage upt
 
 ## Quick Start
 
+This example uses the maintained `hyperping/hyperping` provider (this repository is archived).
+
 ```hcl
 terraform {
+  required_version = ">= 1.11"
+
   required_providers {
     hyperping = {
-      source  = "develeap/hyperping"
-      version = "~> 1.0"
+      source  = "hyperping/hyperping"
+      version = "~> 2.1"
     }
   }
 }
